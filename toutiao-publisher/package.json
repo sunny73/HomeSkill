@@ -1,0 +1,14 @@
+{
+  "name": "toutiao-publisher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Markdown -> 今日头条号草稿箱（Playwright + 本机 Chrome）",
+  "scripts": {
+    "init": "node scripts/publish.js --init",
+    "diagnose": "node scripts/publish.js --diagnose",
+    "dry": "node scripts/publish.js --dry-run"
+  },
+  "dependencies": {
+    "playwright-core": "^1.56.0"
+  }
+}

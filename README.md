@@ -7,6 +7,7 @@
 | 技能 | 说明 |
 | --- | --- |
 | [wechat-publish-api](wechat-publish-api/SKILL.md) | 把文章发布到微信公众号草稿：Markdown / Obsidian → 微信内联样式 HTML → 上传封面与正文配图 → 建草稿并校验配图存活 |
+| [toutiao-publisher](toutiao-publisher/SKILL.md) | 把本地 Markdown 填入今日头条号后台并存草稿：Playwright + 本机 Chrome 持久化登录态，只存草稿不发布；含标题截断、自动保存验收、改版诊断 |
 
 ## 目录结构
 
