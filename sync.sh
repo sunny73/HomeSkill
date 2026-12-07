@@ -120,7 +120,10 @@ if [ "$COMMIT" -eq 1 ]; then
     echo "已提交。"
     if [ "$PUSH" -eq 1 ]; then
       echo "推送中…"
-      git push origin master 2>&1 | sed -E 's#https://[^@]*@#https://***@#g'
+      if ! git push origin master; then
+        echo "推送失败。可稍后手动执行: git -C \"$ROOT\" push origin master" >&2
+        exit 1
+      fi
     fi
   fi
 else
