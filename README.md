@@ -21,6 +21,20 @@
 - 在 WorkBuddy 中直接触发对应 skill；
 - 想本地复用脚本时，复制 `scripts/*.py` 到本地，按顶部常量改好路径 / 环境变量后运行即可。
 
+## 同步 WorkBuddy skill
+
+WorkBuddy 实际加载的 skill 在 `~/.workbuddy/skills/`，本仓库是归档。改完 skill 后用根目录脚本同步（方向固定：WorkBuddy → 本仓库）：
+
+```bash
+./sync.sh --dry-run   # 先看差异，不改动
+./sync.sh             # 只同步文件，不提交
+./sync.sh --commit    # 同步并 git commit
+./sync.sh --push      # 同步、commit 并 push
+./sync.sh --skill NAME --push   # 只同步指定 skill
+```
+
+脚本只同步本仓库已收录的同名 skill，自动排除 `node_modules/`、浏览器 Cookie、发布记录、截图等敏感/缓存文件。
+
 ## 维护
 
-本仓库是技能归档。WorkBuddy 实际加载的 skill 仍在 `~/.workbuddy/skills/`；修改 skill 后记得同步到此处并提交。
+本仓库是技能归档。WorkBuddy 实际加载的 skill 仍在 `~/.workbuddy/skills/`；修改 skill 后用 `sync.sh` 同步到此处并提交。
